@@ -79,13 +79,6 @@
       "matchPackageNames": [
         "*"
       ]
-    },
-    {
-      "description": "Major updates stay manual",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false
     }
   ],
   "vulnerabilityAlerts": {
@@ -100,7 +93,5 @@
       "before 4am on the first day of the month"
     ]
   },
-  "automerge": true,
-  "platformAutomerge": true,
   "osvVulnerabilityAlerts": true
 }
