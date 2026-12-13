@@ -4,10 +4,12 @@ on:
   push:
     branches: [master, develop]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [master]
 
 jobs:
   test:
+    if: github.event.pull_request.draft != true
     name: Test Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
@@ -43,6 +45,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   lint:
+    if: github.event.pull_request.draft != true
     name: Lint
     runs-on: ubuntu-latest
 
@@ -66,6 +69,7 @@ jobs:
         run: ruff format --check src/ tests/
 
   type-check:
+    if: github.event.pull_request.draft != true
     name: Type Check
     runs-on: ubuntu-latest
 
@@ -88,6 +92,7 @@ jobs:
         run: mypy src/hotspotchi --ignore-missing-imports
 
   shellcheck:
+    if: github.event.pull_request.draft != true
     name: ShellCheck
     runs-on: ubuntu-latest
 
@@ -100,8 +105,10 @@ jobs:
         with:
           scandir: './scripts'
           severity: warning
+          version: v0.12.0
 
   build:
+    if: github.event.pull_request.draft != true
     name: Build Package
     runs-on: ubuntu-latest
     needs: [test, lint]
