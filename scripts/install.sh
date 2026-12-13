@@ -88,7 +88,7 @@ check_concurrent_support() {
     local support_info
     support_info=$(iw phy phy0 info 2>/dev/null | grep -A 10 'valid interface combinations' || true)
 
-    if echo "$support_info" | grep -qi "ap" && echo "$support_info" | grep -qi "managed"; then
+    if grep -qi "ap" <<<"$support_info" && grep -qi "managed" <<<"$support_info"; then
         print_msg "$GREEN" "  ✓ Your WiFi chipset supports concurrent mode!"
         echo "    This means you can run the hotspot while staying"
         echo "    connected to your home WiFi network."
