@@ -1,0 +1,7 @@
+# zizmor configuration (https://docs.zizmor.sh/configuration/).
+rules:
+  # GitHub's self-repository form (`uses: $/.github/actions/x`) is newer than
+  # the tooling here: Verify Action Pins treats `$/...` as an unpinned remote
+  # action. Local actions keep the `./` form until that check accepts `$/`.
+  self-repository:
+    disable: true
